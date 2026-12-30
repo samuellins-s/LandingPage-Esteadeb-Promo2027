@@ -1,0 +1,194 @@
+/* Inscrição (index) e ficha de matrícula: painéis de vidro com campos claros */
+
+/* Enquanto a pessoa se inscreve, o resto da página principal sai de cena */
+.em-inscricao :is(.heroi, .promocoes, .regras, .passos, .contato) { display: none; }
+[hidden] { display: none !important; }
+
+.etapa { width: min(860px, 100% - 2 * var(--margem)); margin-inline: auto; padding: 26px 0 64px; }
+.etapa__topo { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; }
+.etapa__topo h1, .etapa__topo h2 {
+  font-size: clamp(1.75rem, 7vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em;
+}
+.etapa__topo :is(h1, h2):focus { outline: none; }
+.etapa__topo p { grid-column: 1 / -1; }
+.etapa__voltar {
+  text-decoration: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / .5); background: rgb(255 255 255 / .14); color: var(--branco);
+  transition: background .25s, color .25s;
+}
+.etapa__voltar .icone { transform: scaleX(-1); }
+
+.painel { margin-top: 18px; padding: 22px 18px; }
+.painel__titulo { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.painel__nota { margin-top: 4px; font-size: .9375rem; }
+
+/* ---------- Campos ---------- */
+.campos { display: grid; gap: 14px; margin-top: 16px; }
+.campo { display: block; }
+.campo__caixa {
+  display: block; position: relative; border-radius: 14px; background: #fff; color: var(--marinho);
+  box-shadow: 0 0 0 1.5px transparent; transition: box-shadow .2s;
+}
+.campo__rotulo { display: block; padding: 9px 16px 0; font-size: .8125rem; font-weight: 600; line-height: 1.3; color: #45507f; }
+.campo input, .campo select {
+  display: block; width: 100%; height: 38px; padding: 0 16px 6px; border: 0; border-radius: 14px;
+  background: none; color: inherit; font: 500 1rem/1.4 Poppins, "Segoe UI", sans-serif;
+}
+.campo select { padding-inline: 12px; }
+.campo input::placeholder { color: #6a7399; }
+.campo :is(input, select):focus { outline: none; }
+.campo__caixa:focus-within { box-shadow: 0 0 0 3px var(--dourado); }
+.campo__segura { height: 38px; padding: 0 16px 6px; }
+.campo--fone .campo__linha { display: flex; align-items: center; }
+.campo--fone .campo__linha b { flex: none; padding: 0 0 6px 16px; font-weight: 600; white-space: nowrap; }
+.campo--fone input { padding-left: 8px; }
+.campo__ajuda, .campo__erro { display: block; margin: 6px 4px 0; font-size: .875rem; line-height: 1.4; }
+.campo__erro { color: #ffd9d2; font-weight: 600; }
+.campo__erro:empty { display: none; }
+.campo.com-erro .campo__caixa { box-shadow: 0 0 0 3px #ff7a63; }
+
+/* ---------- Escolha única (núcleo e pré-requisito): caixinhas de marcar ---------- */
+.escolha { min-inline-size: 0; margin: 18px 0 0; padding: 0; border: 0; }
+.escolha legend { padding: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.escolha p { margin-top: 4px; font-size: .9375rem; }
+.escolha__opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); gap: 10px; margin-top: 12px; }
+.escolha label {
+  display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 9px 10px; border-radius: 14px;
+  background: #fff; color: var(--marinho); font-weight: 600; font-size: .9375rem; line-height: 1.3; cursor: pointer;
+}
+.escolha input {
+  appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center;
+  width: 24px; height: 24px; margin: 0; border: 2px solid #45507f; border-radius: 6px; background: #fff; cursor: pointer;
+}
+.escolha input:checked { border-color: var(--azul-vivo); background: var(--azul-vivo); }
+.escolha input:checked::before {
+  content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg);
+}
+.escolha label:has(input:checked) { box-shadow: 0 0 0 3px var(--dourado); }
+.escolha input:focus { outline: none; }
+.escolha label:has(input:focus-visible) { outline: 3px solid var(--dourado); outline-offset: 3px; }
+.escolha.com-erro label:not(:has(input:checked)) { box-shadow: 0 0 0 2px #ff7a63; }
+.escolha__saida {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 8px 18px;
+  border-radius: 999px; background: var(--marinho); color: #fff; font-weight: 700; text-align: center; text-decoration: none;
+}
+/* Pré-requisito: a parte mais chamativa do formulário */
+.escolha--alerta { padding: 18px 16px 16px; border-radius: 18px; border-left: 7px solid var(--dourado-escuro); background: #fff6d6; color: var(--marinho); }
+.escolha--alerta legend { float: left; width: 100%; font-size: 1.1875rem; font-weight: 800; }
+.escolha--alerta legend + * { clear: both; }
+.escolha--alerta .escolha__opcoes { grid-template-columns: 1fr; }
+.escolha--alerta label { box-shadow: 0 0 0 1.5px #d9c88a; }
+.escolha--alerta .campo__erro { color: #8c1d0a; }
+/* O resto do formulário fica travado até a pessoa declarar que cumpre o pré-requisito */
+.travavel { min-inline-size: 0; margin: 0; padding: 0; border: 0; transition: opacity .25s; }
+.travavel:disabled { opacity: .4; }
+.travavel:disabled :is(input, label) { cursor: not-allowed; }
+.trava { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 600; }
+.travado .fecho .botao[disabled] { cursor: not-allowed; filter: grayscale(1); }
+.isca { position: absolute; left: -9999px; }
+
+/* ---------- Ficha só para leitura: campos apagados, sem cara de editáveis ---------- */
+.so-leitura .campo__caixa, .campo--fixo .campo__caixa { background: #b9c4ee; color: #333f6d; }
+.so-leitura :is(input, select) { cursor: default; }
+.so-leitura select, .campo--fixo select { appearance: none; -webkit-appearance: none; padding-inline: 16px; color: inherit; opacity: 1; }
+.so-leitura input::placeholder { color: #3f4a78; font-weight: 400; }
+.so-leitura .campo__ajuda { display: none; }
+.barra-leitura {
+  position: sticky; z-index: 5; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: grid; gap: 12px; margin-top: 18px; padding: 14px 18px; border-radius: 18px;
+  border: 1.5px solid rgb(255 255 255 / .4); background: var(--marinho); box-shadow: var(--sombra);
+}
+.barra-leitura p { display: flex; align-items: center; gap: 10px; font-size: .9375rem; line-height: 1.4; }
+.barra-leitura__acoes { display: flex; gap: 10px; }
+.barra-leitura__acoes > * { flex: 1 1 auto; }
+.barra-leitura .botao { min-height: 48px; }
+.botao-vazado {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px;
+  border: 1.5px solid rgb(255 255 255 / .5); border-radius: 999px; background: none; color: inherit;
+  font-weight: 700; text-decoration: none; transition: background .25s, color .25s;
+}
+.botao-discreto {
+  min-height: 48px; padding: 8px 16px; border: 0; background: none; color: inherit;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* ---------- Minhas inscrições ---------- */
+.inscricoes { display: grid; gap: 14px; margin-top: 18px; }
+.inscricao {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; padding: 20px; border: 0; text-align: left; line-height: 1.4;
+}
+.inscricao__dados { display: grid; gap: 4px; font-size: .9375rem; }
+.inscricao__dados b { font-size: 1.125rem; font-weight: 700; }
+.inscricao__acao { flex: none; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--marinho); font-weight: 700; font-size: .9375rem; }
+
+/* ---------- Resumo e botão ---------- */
+.fecho { display: grid; gap: 14px; margin-top: 18px; padding: 18px; }
+.fecho__curso { font-weight: 600; }
+.fecho__valor { color: var(--cor-clara, #fff); font-size: 2rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.fecho__valor small { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.botao[disabled] { opacity: .65; cursor: progress; }
+.etapa .botao { border: 0; }
+
+.resumo__linha { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.resumo__linha b { flex: none; white-space: nowrap; }
+.resumo__total { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .3); font-size: 1.25rem; font-weight: 700; }
+
+/* ---------- Cartão ---------- */
+.cartao { margin-top: 16px; }
+/* cores, logo e fonte (Inter) do site do Mercado Pago */
+.selo-pagamento {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; overflow: hidden;
+  margin-top: 18px; border-radius: 14px; background: #ffe600;
+  color: #0a0080; font-family: Inter, system-ui, sans-serif;
+}
+.selo-pagamento img { margin: 12px 12px 12px 16px; }
+.selo-pagamento p { padding-right: 16px; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.selo-pagamento ul { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0; padding: 14px 16px 16px; list-style: none; font-size: .9375rem; line-height: 1.45; background: #fff; color: #282834; }
+.selo-pagamento li { position: relative; padding-left: 26px; }
+.selo-pagamento li::before {
+  content: ""; position: absolute; left: 4px; top: .28em; width: 7px; height: 12px;
+  border: solid #0a0080; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+
+/* ---------- Termo ---------- */
+.termo { margin-top: 12px; font-size: .9375rem; }
+.termo p + p, .termo :is(p, h2) + ol, .termo ol + p { margin-top: 10px; }
+.termo ol { padding-left: 1.4em; list-style: decimal; }
+.termo a { font-weight: 600; text-underline-offset: 3px; }
+.aceite input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--azul-vivo); }
+.aceite { display: flex; gap: 12px; align-items: center; margin-top: 16px; min-height: 44px; font-weight: 600; cursor: pointer; }
+
+.recado { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #fff; color: #8c1d0a; font-weight: 600; }
+.recado:empty { display: none; }
+.recado a { color: var(--azul); }
+.pagar { display: grid; gap: 10px; margin-top: 18px; }
+.pagar small { font-size: .875rem; line-height: 1.45; }
+
+/* ---------- Espera ---------- */
+.espera { display: flex; align-items: center; gap: 10px; font-weight: 600; text-align: left; }
+.girando { flex: none; width: 20px; height: 20px; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; border-radius: 50%; animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(1turn); } }
+
+/* No celular o botão flutuante cobriria os campos; o WhatsApp continua no rodapé */
+@media (max-width: 859px) {
+  :is(.em-inscricao, .em-ficha) .whats-flutuante { display: none; }
+}
+
+@media (hover: hover) {
+  .etapa__voltar:hover, .botao-vazado:hover, .inscricao:hover .inscricao__acao { background: var(--dourado); color: var(--marinho); }
+}
+
+@media (min-width: 640px) {
+  .etapa { padding: 36px 0 90px; }
+  .painel { padding: 28px; }
+  .campos { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .campo--largo { grid-column: 1 / -1; }
+  .escolha__opcoes { grid-template-columns: repeat(4, 1fr); }
+  .fecho { grid-template-columns: 1fr auto; align-items: center; padding: 20px 28px; }
+  .fecho:has([data-cancelar]:not([hidden])) { grid-template-columns: 1fr auto auto; }
+  .barra-leitura { grid-template-columns: 1fr auto; align-items: center; }
+  .fecho .recado { grid-column: 1 / -1; margin: 0; }
+}
+
+.termo .botao { margin-top: 4px; font-weight: 700; }

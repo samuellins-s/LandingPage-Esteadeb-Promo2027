@@ -1,0 +1,124 @@
+/* Peças usadas em mais de uma página */
+
+/* ---------- Topo ---------- */
+.topo { padding-top: 20px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.topo__logo { display: block; flex: 0 1 auto; width: min(300px, 100%); }
+.topo__inscricoes {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid rgb(255 255 255 / .5); background: rgb(255 255 255 / .14);
+  font-size: .875rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+
+/* ---------- Card de oferta ---------- */
+.oferta { display: flex; flex-direction: column; }
+.oferta__topo { flex: 1; padding: 22px 24px 18px; }
+.oferta__modalidade {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 10px; border-radius: 999px;
+  background: var(--cor); color: var(--marinho);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--cor) 55%, transparent);
+  font-weight: 600; font-size: .9375rem;
+}
+.oferta__nivel {
+  margin-top: 16px;
+  font-size: clamp(1.6rem, 1.4rem + .9vw, 2rem); font-weight: 800;
+  line-height: 1.08; letter-spacing: -.02em;
+}
+.oferta__nivel span { display: block; font-size: 1rem; font-weight: 500; letter-spacing: 0; margin-top: 4px; }
+.oferta__frase { margin-top: 8px; font-weight: 500; }
+.oferta__detalhe { margin-top: 8px; font-weight: 500; }
+.oferta__detalhe b { color: var(--cor-clara); font-weight: 700; }
+
+/* Condição para se inscrever: precisa ser vista antes do preço */
+.oferta__requisito {
+  margin-top: 14px; padding: 10px 14px; border-radius: 12px; border-left: 5px solid var(--dourado-escuro);
+  background: #fff6d6; color: var(--marinho); font-size: .9375rem; font-weight: 500; line-height: 1.4;
+}
+.oferta__requisito b { display: block; font-weight: 800; }
+
+/* Divisória: um feixe de luz na cor da modalidade */
+.oferta__base { position: relative; padding: 20px 24px 24px; }
+.oferta__base::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cor), transparent);
+}
+.oferta__de { font-weight: 500; }
+.oferta__de s { text-decoration-thickness: 2px; font-weight: 600; }
+.oferta__por {
+  color: var(--cor-clara);
+  font-size: clamp(3.5rem, 3rem + 2vw, 4.25rem); font-weight: 800;
+  line-height: 1; letter-spacing: -.045em; white-space: nowrap;
+  text-shadow: 0 0 34px color-mix(in srgb, var(--cor) 55%, transparent);
+}
+.oferta__por small { font-size: .36em; font-weight: 700; letter-spacing: 0; margin-right: 5px; }
+/* Centavos em cima, "/mês" embaixo */
+.oferta__fim { display: inline-flex; flex-direction: column; align-items: flex-start; vertical-align: .36em; line-height: 0; }
+.oferta__fim b { font-size: .46em; line-height: 1; letter-spacing: -.02em; }
+.oferta__fim i { margin-left: 3px; font: 600 max(.29em, 13px)/1.15 Poppins, sans-serif; letter-spacing: 0; }
+.oferta__economia {
+  display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 8px;
+  background: rgb(3 11 82 / .5); font-weight: 600; font-size: .9375rem;
+}
+.oferta .botao { width: 100%; margin-top: 18px; }
+
+/* ---------- Contagem regressiva ---------- */
+.contagem__titulo { font-weight: 600; }
+.contagem__relogio { display: flex; gap: 8px; margin-top: 8px; }
+.contagem__relogio span {
+  flex: 1 1 0; max-width: 84px; padding: 9px 4px 7px; border-radius: 14px;
+  font-size: .8125rem; font-weight: 500; line-height: 1.3; text-align: center;
+}
+.contagem__relogio b {
+  display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso { padding: 20px var(--margem); text-align: center; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: rgb(3 11 82 / .72); padding: 40px 0 104px; font-size: .9375rem; }
+.rodape__grade { display: grid; gap: 24px; }
+.rodape__logo { width: min(320px, 100%); }
+.rodape__contatos address { display: grid; font-style: normal; justify-items: start; }
+.rodape__contatos address > * { display: flex; align-items: center; gap: 12px; min-height: 44px; overflow-wrap: anywhere; text-decoration: none; }
+.rodape__contatos .icone { color: var(--dourado); }
+.rodape__contatos a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rodape__equipe { margin-top: 12px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .25); font-size: .875rem; line-height: 1.6; color: #c3cdff; }
+.rodape__equipe a { display: inline-block; padding: 6px 0; margin: -6px 0; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.rodape__legal { font-size: .6875rem; line-height: 1.6; color: #c3cdff; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed; z-index: 10;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--whats); color: #fff; font-size: 1.5rem;
+  box-shadow: 0 8px 22px rgb(0 0 0 / .35);
+  transition: transform .25s var(--suave), opacity .25s, visibility .25s;
+}
+/* Some enquanto os botões de escolha estão na tela, para não cobri-los */
+.whats-flutuante.recolhido { opacity: 0; visibility: hidden; transform: scale(.6); }
+.whats-flutuante::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: var(--whats); animation: pulso 2.4s ease-out infinite;
+}
+@keyframes pulso { from { opacity: .6; } to { opacity: 0; transform: scale(1.7); } }
+
+@media (hover: hover) {
+  .topo__inscricoes:hover { background: var(--dourado); color: var(--marinho); }
+  .whats-flutuante:hover { transform: scale(1.08); }
+}
+
+@media (min-width: 860px) {
+  .topo { padding-top: 28px; }
+  .topo__logo { width: 400px; }
+  .topo__inscricoes { min-height: 50px; padding: 10px 24px; font-size: 1rem; }
+  .rodape { padding-bottom: 48px; }
+  .rodape__grade { grid-template-columns: 1fr 1fr; align-items: center; }
+  .rodape__contatos { justify-self: end; }
+  .rodape__legal { grid-column: 1 / -1; padding-right: 90px; }
+}

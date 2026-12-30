@@ -1,0 +1,172 @@
+/* Página principal */
+
+/* ---------- Herói ---------- */
+.heroi { display: grid; gap: 22px; padding: 26px 0 44px; }
+.heroi__titulo {
+  font-size: clamp(2.75rem, 13.4vw, 4rem); font-weight: 800;
+  line-height: .95; letter-spacing: -.035em; text-transform: uppercase;
+}
+.heroi__titulo em {
+  display: block; width: fit-content; font-size: 1.17em; padding-right: .08em;
+  background: linear-gradient(100deg, var(--dourado-claro), var(--dourado-escuro) 35%, #fffbe0 50%, var(--dourado) 62%, var(--dourado-escuro)) 100% 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: entrada .8s var(--suave) both, varredura 5s ease-in-out 1s infinite;
+}
+@keyframes varredura { 55%, 100% { background-position: 0 0; } }
+@keyframes entrada { from { transform: translateX(-28px); opacity: 0; } }
+.heroi__curso { margin-top: 14px; font-size: clamp(1.125rem, 5vw, 1.5rem); font-weight: 600; line-height: 1.3; }
+.heroi__curso mark { padding: 0 .3em; background: var(--azul-vivo); color: inherit; font-style: italic; }
+.heroi__frase { margin-top: 8px; max-width: 44ch; }
+.heroi__prazo { margin-top: 10px; font-weight: 600; color: var(--dourado-claro); }
+
+/* ---------- Botões de modalidade ---------- */
+.portais { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.portais__titulo { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 700; }
+.portal {
+  display: flex; flex-direction: column; padding: 7px;
+  text-decoration: none;
+  transition: transform .35s var(--suave), box-shadow .4s;
+}
+.portal__cena { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: bottom; border-radius: calc(var(--raio) - 7px); }
+.portal__texto { flex: 1; container-type: inline-size; display: flex; flex-direction: column; padding: 12px 7px 7px; }
+.portal__nome .icone { color: var(--cor); }
+.portal__nome { display: flex; align-items: center; gap: 7px; font-size: 1.1rem; font-size: clamp(1rem, 10.2cqi, 1.6rem); font-weight: 800; letter-spacing: -.02em; }
+.portal__frase { margin-top: 2px; font-size: .875rem; font-weight: 500; line-height: 1.35; }
+.portal__preco { margin: 8px 0 12px; font-size: .8125rem; font-weight: 500; }
+.portal__preco b { display: block; color: var(--cor-clara); font-size: 1.2rem; font-size: clamp(1rem, 16cqi, 1.75rem); font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.portal__preco small { font-size: .56em; font-weight: 600; }
+.portal__botao { white-space: nowrap; margin-top: auto; min-height: 48px; padding: 8px 4px; gap: 6px; font-size: .9375rem; }
+.portal__botao .icone { transition: transform .3s var(--suave); }
+
+/* Em colunas estreitas o nome da modalidade precisa da linha toda */
+@container (max-width: 165px) { .portal__nome .icone { display: none; } }
+/* No celular a terceira modalidade ocupa a linha de baixo, deitada */
+@media (max-width: 599px) {
+  .portal:nth-of-type(3) { grid-column: 1 / -1; flex-direction: row; }
+  .portal:nth-of-type(3) .portal__cena { width: 45%; aspect-ratio: auto; object-position: 4% bottom; }
+  .portal:nth-of-type(3) .portal__texto { padding: 9px 7px 7px 14px; }
+}
+
+/* ---------- Promoções e carrossel ---------- */
+.promocoes { padding: 48px 0 52px; }
+.promocoes__topo { display: grid; gap: 24px; }
+
+.carrossel { margin-top: 0; }
+.carrossel__trilho {
+  --card: min(320px, 80vw);
+  position: relative;
+  display: flex; gap: 14px;
+  padding: 34px calc(50% - var(--card) / 2);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.carrossel__trilho::-webkit-scrollbar { display: none; }
+.carrossel__trilho:focus-visible { outline-offset: -4px; }
+.carrossel__trilho.arrastando { scroll-snap-type: none; cursor: grabbing; }
+.carrossel .oferta {
+  flex: 0 0 var(--card); scroll-snap-align: center;
+  scale: .92;
+  transition: scale .45s var(--suave), transform .35s var(--suave), box-shadow .4s;
+}
+.carrossel .oferta.ativa {
+  scale: 1;
+  box-shadow: 0 0 44px color-mix(in srgb, var(--cor) 34%, transparent);
+}
+.carrossel .oferta.ativa .oferta__por { animation: salto .5s var(--suave); }
+@keyframes salto { 40% { transform: scale(1.07); } }
+.oferta__por { transform-origin: left; }
+
+.carrossel__controles { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.carrossel__seta, .carrossel__pausa {
+  display: grid; place-items: center; width: 50px; height: 50px; padding: 0;
+  border: 1.5px solid rgb(255 255 255 / .5); border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: var(--branco);
+  transition: transform .25s var(--suave), background .25s, color .25s, box-shadow .25s;
+}
+.carrossel__pausa { border-color: transparent; background: none; }
+.carrossel__seta--anterior .icone { transform: scaleX(-1); }
+.carrossel__seta:active { transform: scale(.92); background: var(--dourado); color: var(--marinho); }
+.ico-tocar, .parado .ico-pausa { display: none; }
+.parado .ico-tocar { display: block; }
+
+.carrossel__pontos { display: flex; }
+.carrossel__pontos button { width: 28px; height: 44px; padding: 0; border: 0; background: none; }
+.carrossel__pontos button[aria-current] { width: 48px; }
+.carrossel__pontos i {
+  display: block; width: 10px; height: 10px; margin: auto; overflow: hidden;
+  border-radius: 9px; background: rgb(255 255 255 / .5); transition: width .3s var(--suave);
+}
+.carrossel__pontos [aria-current] i { width: 40px; }
+/* O ponto ativo enche como um relógio; quando completa, o carrossel avança.
+   2,7s mais o tempo de deslizar dá um card a cada 3s. */
+.carrossel__pontos [aria-current] i::before {
+  content: ""; display: block; height: 100%; border-radius: inherit; background: var(--dourado);
+  transform-origin: left; animation: tempo 2.7s linear both; animation-play-state: paused;
+}
+.carrossel.rodando .carrossel__pontos [aria-current] i::before { animation-play-state: running; }
+.carrossel.parado .carrossel__pontos [aria-current] i::before { animation: none; }
+@keyframes tempo { from { transform: scaleX(0); } }
+
+/* ---------- Regras ---------- */
+.regras { padding: 8px 0 20px; }
+.regras__caixa { --cor: var(--dourado); padding: 24px 22px; }
+.regras h2 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.regras p { margin-top: 8px; text-wrap: pretty; }
+
+/* ---------- Passos ---------- */
+.passos { padding: 48px 0; }
+.passos__lista { display: grid; gap: 14px; margin-top: 26px; counter-reset: passo; }
+.passos__lista li { padding: 20px 20px 20px 84px; counter-increment: passo; }
+.passos__lista h3::before {
+  content: counter(passo); position: absolute; left: 20px; top: 20px;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(140deg, #fff, #a9c4ff); color: var(--azul); font-size: 1.375rem; font-weight: 800;
+  box-shadow: 0 0 26px rgb(150 190 255 / .7);
+}
+.passos__lista h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.passos__acoes { display: grid; gap: 12px; margin-top: 24px; }
+
+/* ---------- Contato ---------- */
+.contato { padding: 20px 0 60px; }
+.contato__grade { --cor: var(--whats); display: grid; gap: 24px; padding: 28px 22px; }
+.contato .botao { font-size: 1.125rem; min-height: 62px; }
+
+@media (hover: hover) {
+  .portal:hover .portal__botao .icone { transform: translateX(5px); }
+  .carrossel__seta:hover, .carrossel__pausa:hover {
+    background: var(--dourado); color: var(--marinho); box-shadow: 0 0 30px rgb(255 196 0 / .6);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+  .portais { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .portal__texto { padding: 16px 12px 12px; }
+  .portal__frase { font-size: 1rem; }
+  .portal__preco { font-size: .9375rem; }
+  .passos__acoes { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .contato__grade { grid-template-columns: 1fr auto; align-items: center; padding: 40px; }
+  .carrossel__trilho { --card: 350px; gap: 22px; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 860px) {
+  .promocoes { padding: 80px 0; }
+  .promocoes__topo { grid-template-columns: 1fr auto; align-items: end; }
+  .contagem__relogio span { width: 80px; }
+  .regras__caixa { padding: 32px 36px; }
+  .passos { padding: 60px 0; }
+  .passos__lista { grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+  .passos__lista li { padding: 92px 26px 28px; }
+  .passos__lista h3::before { left: 26px; top: 26px; }
+  .passos__acoes { margin-top: 32px; }
+  .contato { padding: 30px 0 90px; }
+  .contato__grade { padding: 52px 56px; }
+}
+@media (min-width: 1000px) {
+  .heroi { grid-template-columns: 1fr 1.65fr; gap: 36px; align-items: center; padding: 44px 0 76px; }
+  .heroi__titulo { font-size: clamp(3.3rem, 5.4vw, 4.3rem); }
+  .heroi__frase { font-size: 1.125rem; margin-top: 14px; }
+  .heroi__prazo { margin-top: 18px; font-size: 1.125rem; }
+}
