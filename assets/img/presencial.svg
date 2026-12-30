@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#ffb300"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+    <linearGradient id="porta" x2="0" y2="1"><stop stop-color="#fff6cf"/><stop offset="1" stop-color="#ffc93a"/></linearGradient>
+  </defs>
+  <path fill="url(#ceu)" d="M0 0h400v300H0z"/>
+  <circle cx="306" cy="78" r="78" fill="#fff" opacity=".18"/><circle cx="306" cy="78" r="46" fill="#fff6cf"/>
+  <path d="M0 210c40-34 74-30 104-12 26-34 70-30 92 0h204v102H0z" fill="#f39a00" opacity=".5"/>
+  <!-- prédio -->
+  <path d="M70 128h260v124H70z" fill="#1a3df0"/>
+  <path d="M236 128h94v124h-94z" fill="#0c27b8"/>
+  <path d="M200 46 346 122v14H54v-14z" fill="#fff"/>
+  <path d="M200 46 346 122v14H200z" fill="#d5dfff"/>
+  <path d="m200 66 92 48H108z" fill="#0b2bd8"/>
+  <path d="M200 76c3 6 9 8 8 15-1 5-4 7-8 7s-8-3-8-8c0-4 3-5 4-7l2 3c2-3 2-6 2-10z" fill="#ffc400"/>
+  <path d="M176 100c10-2 18 0 24 5 6-5 14-7 24-5v8c-10-2-18 0-24 4-6-4-14-6-24-4z" fill="#fff"/>
+  <!-- porta iluminada -->
+  <path d="M168 252v-68a32 32 0 0 1 64 0v68z" fill="url(#porta)"/>
+  <path d="M168 252v-68a32 32 0 0 1 32-32v26l-16 8v66z" fill="#7a4b00" opacity=".28"/>
+  <!-- colunas -->
+  <g fill="#fff"><path d="M82 136h28v116H82zM126 136h28v116h-28zM246 136h28v116h-28zM290 136h28v116h-28z"/></g>
+  <g fill="#b9c8ff"><path d="M100 136h10v116h-10zM144 136h10v116h-10zM264 136h10v116h-10zM308 136h10v116h-10z"/></g>
+  <!-- degraus -->
+  <path d="M58 250h284v14H58z" fill="#fff"/><path d="M42 264h316v14H42z" fill="#d5dfff"/><path d="M24 278h352v22H24z" fill="#a9bbff"/>
+  <path d="m168 250-26 50h116l-26-50z" fill="#ffe27a" opacity=".85"/>
+  <!-- estudantes -->
+  <g><circle cx="118" cy="222" r="11" fill="#5a2f14"/><path d="M100 286v-34a18 18 0 0 1 36 0v34z" fill="#04107a"/><path d="M126 252h20v24h-20z" fill="#ffc400"/><path d="M126 252h5v24h-5z" fill="#d98e00"/></g>
+  <g><circle cx="284" cy="226" r="11" fill="#8a5230"/><path d="M266 290v-34a18 18 0 0 1 36 0v34z" fill="#14a8ff"/><path d="M256 256h20v24h-20z" fill="#fff"/><path d="M271 256h5v24h-5z" fill="#b9c8ff"/></g>
+</svg>
