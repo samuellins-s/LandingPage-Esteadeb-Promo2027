@@ -1,6 +1,6 @@
 [![Tela inicial do site: Matrículas abertas, com as modalidades Presencial, EAD e Semipresencial](docs/banner.jpg)](https://matriculas.esteadeb.org.br)
 
-# Landing page Esteadeb 2027
+# Landing Page Esteadeb 2027
 
 Site das promoções de 2027 dos cursos de Teologia da [Esteadeb](https://esteadeb.org.br), a Escola Teológica das Assembleias de Deus no Brasil. O aluno escolhe o curso, paga a mensalidade no cartão e preenche a ficha de matrícula sem sair do site.
 
