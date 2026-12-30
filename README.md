@@ -118,3 +118,8 @@ Em produção, elas ficam em **Settings > Environment Variables**, na Vercel. Nu
 ## Mais informações
 
 O [LEIA-ME.md](LEIA-ME.md) traz a instalação completa, passo a passo, e os cuidados do dia a dia.
+
+## Contribuidores
+
+- [Samuel Lins](https://github.com/samuellins-s)
+- [Claude](https://github.com/claude), da Anthropic: código, testes e documentação
